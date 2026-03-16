@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.settings import settings
-from app.api.routes import health
+from app import models
+from app.api.routes import health, auth, users
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -22,6 +23,8 @@ if settings.BACKEND_CORS_ORIGINS:
 
 # Routers
 app.include_router(health.router, tags=["system"])
+app.include_router(auth.router, prefix=f"{settings.API_V1_STR}/auth", tags=["auth"])
+app.include_router(users.router, prefix=f"{settings.API_V1_STR}/users", tags=["users"])
 
 @app.get("/", tags=["system"])
 async def root():

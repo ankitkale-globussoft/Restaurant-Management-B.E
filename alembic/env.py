@@ -20,7 +20,10 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 from app.models.base import Base
 # Import all your models here for autogenerate support to work
-# from app.models.user import User  # Example
+from app.models.user import User  # noqa
+from app.models.role import Role  # noqa
+from app.models.permission import Permission  # noqa
+from app.models.associations import user_role, role_permission  # noqa
 
 target_metadata = Base.metadata
 
