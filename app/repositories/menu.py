@@ -29,7 +29,7 @@ class MenuItemRepository(BaseRepository[MenuItem, MenuItemUpdate, MenuItemUpdate
             .options(
                 selectinload(MenuItem.variants),
                 selectinload(MenuItem.addons),
-                selectinload(MenuItem.ingredients)
+                selectinload(MenuItem.recipe_ingredients).selectinload(RecipeItem.ingredient)
             )
             .filter(MenuItem.id == id)
         )

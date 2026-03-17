@@ -10,7 +10,8 @@ from app.models.table import Table
 from app.models.order import Order, OrderItem, OrderItemAddon
 from app.models.payment import Invoice, Payment
 from app.models.inventory import Ingredient, Stock, StockTransaction
-from app.models.associations import user_role, role_permission, menu_item_addon, menu_item_ingredient
+from app.models.recipe import RecipeItem
+from app.models.associations import user_role, role_permission, menu_item_addon
 
 __all__ = [
     "Base", 
@@ -31,8 +32,8 @@ __all__ = [
     "Ingredient",
     "Stock",
     "StockTransaction",
+    "RecipeItem",
     "user_role", 
     "role_permission",
-    "menu_item_addon",
-    "menu_item_ingredient"
+    "menu_item_addon"
 ]

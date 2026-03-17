@@ -102,18 +102,15 @@ class OrderService:
 
     async def _deduct_stock_for_order(self, db: AsyncSession, order: Order):
         for item in order.items:
-            # We need menu item details to get ingredients
+            # Fetch menu item with ingredients
             menu_item = await menu_item_repo.get_with_details(db, id=item.menu_item_id)
-            if menu_item:
-                for ingredient in menu_item.ingredients:
-                    # In a real scenario, we'd use the 'quantity' from the association table
-                    # For now, we deduct 1 unit per item sold (or use a default)
-                    # Ideally the association table has a quantity field.
-                    # Let's assume 1.0 for now as specified in associations.py
+            if menu_item and menu_item.recipe_ingredients:
+                for recipe_item in menu_item.recipe_ingredients:
+                    # Deduct stock based on recipe quantity
                     await inventory_service.update_stock(
-                        db, 
-                        ingredient_id=ingredient.id, 
-                        quantity_change=-(1.0 * item.quantity),
+                        db,
+                        ingredient_id=recipe_item.ingredient_id,
+                        quantity_change=-(item.quantity * recipe_item.quantity_required),
                         reason=f"SALE (Order #{order.id})"
                     )
 

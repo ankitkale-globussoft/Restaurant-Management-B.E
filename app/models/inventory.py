@@ -1,10 +1,11 @@
-from datetime import datetime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import String, Integer, Float, ForeignKey, DateTime
-from typing import List, Optional
-
+from sqlalchemy import String, Float, Integer, ForeignKey, DateTime
+from datetime import datetime
+from typing import List, Optional, TYPE_CHECKING
 from app.models.base import Base
-from app.models.associations import menu_item_ingredient
+
+if TYPE_CHECKING:
+    from app.models.recipe import RecipeItem
 
 class Ingredient(Base):
     __tablename__ = "ingredient"
@@ -17,7 +18,7 @@ class Ingredient(Base):
     # Relationships
     stock: Mapped["Stock"] = relationship("Stock", back_populates="ingredient", uselist=False, cascade="all, delete-orphan")
     transactions: Mapped[List["StockTransaction"]] = relationship("StockTransaction", back_populates="ingredient", cascade="all, delete-orphan")
-    menu_items: Mapped[List["MenuItem"]] = relationship("MenuItem", secondary=menu_item_ingredient, back_populates="ingredients")
+    menu_item_recipes: Mapped[List["RecipeItem"]] = relationship("RecipeItem", back_populates="ingredient", cascade="all, delete-orphan")
 
 class Stock(Base):
     __tablename__ = "stock"

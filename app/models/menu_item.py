@@ -1,9 +1,12 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String, Float, Integer, ForeignKey, Boolean
-from typing import List, Optional
+from typing import List, Optional, TYPE_CHECKING
 
 from app.models.base import Base
-from app.models.associations import menu_item_addon, menu_item_ingredient
+from app.models.associations import menu_item_addon
+
+if TYPE_CHECKING:
+    from app.models.recipe import RecipeItem
 
 class MenuItem(Base):
     __tablename__ = "menu_item"
@@ -18,7 +21,7 @@ class MenuItem(Base):
     category: Mapped["Category"] = relationship("Category", back_populates="items")
     variants: Mapped[List["MenuItemVariant"]] = relationship("MenuItemVariant", back_populates="menu_item", cascade="all, delete-orphan")
     addons: Mapped[List["Addon"]] = relationship("Addon", secondary=menu_item_addon, back_populates="menu_items")
-    ingredients: Mapped[List["Ingredient"]] = relationship("Ingredient", secondary=menu_item_ingredient, back_populates="menu_items")
+    recipe_ingredients: Mapped[List["RecipeItem"]] = relationship("RecipeItem", back_populates="menu_item", cascade="all, delete-orphan")
 
 class MenuItemVariant(Base):
     __tablename__ = "menu_item_variant"
