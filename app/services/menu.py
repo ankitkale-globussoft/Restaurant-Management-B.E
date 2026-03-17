@@ -11,11 +11,16 @@ from app.schemas.menu import (
     AddonCreate, AddonUpdate,
     MenuItemVariantCreate
 )
+from app.services.sync import sync_service
 
 class MenuService:
     # --- Category Operations ---
     async def create_category(self, db: AsyncSession, obj_in: CategoryCreate) -> Category:
-        return await category_repo.create(db, obj_in=obj_in)
+        db_obj = await category_repo.create(db, obj_in=obj_in)
+        await sync_service.log_event(
+            db, entity_type="CATEGORY", entity_id=db_obj.id, operation="CREATE", payload=obj_in.model_dump()
+        )
+        return db_obj
 
     async def get_categories(self, db: AsyncSession) -> List[Category]:
         return await category_repo.get_all_with_items(db)
@@ -35,6 +40,12 @@ class MenuService:
         db.add(db_obj)
         await db.commit()
         await db.refresh(db_obj)
+        
+        # Log Sync Event
+        await sync_service.log_event(
+            db, entity_type="MENU_ITEM", entity_id=db_obj.id, operation="CREATE", payload=obj_in.model_dump()
+        )
+
         return await menu_item_repo.get_with_details(db, id=db_obj.id)
 
     async def update_menu_item(self, db: AsyncSession, id: int, obj_in: MenuItemUpdate) -> Optional[MenuItem]:

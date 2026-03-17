@@ -3,7 +3,8 @@ from typing import List, Optional
 from datetime import datetime
 from fastapi import HTTPException
 
-from app.repositories.inventory import ingredient_repo, stock_repo, stock_trans_repo
+from app.repositories.inventory import ingredient_repo, stock_repo, stock_transaction_repo
+from app.services.sync import sync_service
 from app.models.inventory import Ingredient, Stock, StockTransaction
 from app.schemas.inventory import IngredientCreate, StockUpdate
 
@@ -34,6 +35,16 @@ class InventoryService:
         db.add(stock)
         await db.commit()
         await db.refresh(stock)
+
+        # Log Sync Event
+        await sync_service.log_event(
+            db,
+            entity_type="STOCK",
+            entity_id=ingredient_id,
+            operation="UPDATE",
+            payload={"quantity_change": quantity_change, "new_quantity": stock.quantity, "reason": reason}
+        )
+
         return stock
 
     async def get_low_stock(self, db: AsyncSession) -> List[Ingredient]:

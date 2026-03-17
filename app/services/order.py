@@ -9,6 +9,7 @@ from app.models.order import Order, OrderItem, OrderItemAddon, OrderStatus
 from app.models.table import TableStatus
 from app.schemas.order import OrderCreate, OrderUpdate
 from app.services.inventory import inventory_service
+from app.services.sync import sync_service
 from app.repositories.menu import menu_item_repo
 
 class OrderService:
@@ -69,6 +70,16 @@ class OrderService:
 
         await db.commit()
         await db.refresh(db_obj)
+
+        # Log Sync Event
+        await sync_service.log_event(
+            db,
+            entity_type="ORDER",
+            entity_id=db_obj.id,
+            operation="CREATE",
+            payload={"table_id": db_obj.table_id, "total": db_obj.total}
+        )
+
         return await order_repo.get_with_details(db, id=db_obj.id)
 
     async def get_orders(self, db: AsyncSession) -> List[Order]:

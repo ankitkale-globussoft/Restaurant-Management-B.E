@@ -11,6 +11,7 @@ from app.models.order import Order, OrderItem, OrderItemAddon
 from app.models.payment import Invoice, Payment
 from app.models.inventory import Ingredient, Stock, StockTransaction
 from app.models.recipe import RecipeItem
+from app.models.sync import SyncEvent
 from app.models.associations import user_role, role_permission, menu_item_addon
 
 __all__ = [
@@ -33,6 +34,7 @@ __all__ = [
     "Stock",
     "StockTransaction",
     "RecipeItem",
+    "SyncEvent",
     "user_role", 
     "role_permission",
     "menu_item_addon"
