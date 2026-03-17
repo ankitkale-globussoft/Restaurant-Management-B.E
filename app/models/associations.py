@@ -14,3 +14,10 @@ role_permission = Table(
     Column("role_id", ForeignKey("role.id", ondelete="CASCADE"), primary_key=True),
     Column("permission_id", ForeignKey("permission.id", ondelete="CASCADE"), primary_key=True),
 )
+
+menu_item_addon = Table(
+    "menu_item_addon",
+    Base.metadata,
+    Column("menu_item_id", ForeignKey("menu_item.id", ondelete="CASCADE"), primary_key=True),
+    Column("addon_id", ForeignKey("addon.id", ondelete="CASCADE"), primary_key=True),
+)

@@ -3,6 +3,22 @@ from app.models.user import User
 from app.models.role import Role
 from app.models.permission import Permission
 from app.models.restaurant import RestaurantSettings
-from app.models.associations import user_role, role_permission
+from app.models.category import Category
+from app.models.menu_item import MenuItem, MenuItemVariant
+from app.models.addon import Addon
+from app.models.associations import user_role, role_permission, menu_item_addon
 
-__all__ = ["Base", "User", "Role", "Permission", "RestaurantSettings", "user_role", "role_permission"]
+__all__ = [
+    "Base", 
+    "User", 
+    "Role", 
+    "Permission", 
+    "RestaurantSettings", 
+    "Category", 
+    "MenuItem", 
+    "MenuItemVariant", 
+    "Addon",
+    "user_role", 
+    "role_permission",
+    "menu_item_addon"
+]
