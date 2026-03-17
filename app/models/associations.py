@@ -1,4 +1,4 @@
-from sqlalchemy import Column, ForeignKey, Table
+from sqlalchemy import Column, ForeignKey, Table, Float
 from app.models.base import Base
 
 user_role = Table(
@@ -20,4 +20,12 @@ menu_item_addon = Table(
     Base.metadata,
     Column("menu_item_id", ForeignKey("menu_item.id", ondelete="CASCADE"), primary_key=True),
     Column("addon_id", ForeignKey("addon.id", ondelete="CASCADE"), primary_key=True),
+)
+
+menu_item_ingredient = Table(
+    "menu_item_ingredient",
+    Base.metadata,
+    Column("menu_item_id", ForeignKey("menu_item.id", ondelete="CASCADE"), primary_key=True),
+    Column("ingredient_id", ForeignKey("ingredient.id", ondelete="CASCADE"), primary_key=True),
+    Column("quantity", Float, default=1.0), # Quantity of ingredient per menu item
 )

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.settings import settings
 from app import models
-from app.api.routes import health, auth, users, restaurant, menu, tables, orders, payments
+from app.api.routes import health, auth, users, restaurant, menu, tables, orders, payments, inventory
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -30,6 +30,7 @@ app.include_router(menu.router, prefix=f"{settings.API_V1_STR}/menu", tags=["men
 app.include_router(tables.router, prefix=f"{settings.API_V1_STR}/tables", tags=["tables"])
 app.include_router(orders.router, prefix=f"{settings.API_V1_STR}/orders", tags=["orders"])
 app.include_router(payments.router, prefix=f"{settings.API_V1_STR}/payments", tags=["payments"])
+app.include_router(inventory.router, prefix=f"{settings.API_V1_STR}/inventory", tags=["inventory"])
 
 @app.get("/", tags=["system"])
 async def root():

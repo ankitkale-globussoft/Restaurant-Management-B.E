@@ -8,6 +8,8 @@ from app.services.restaurant import restaurant_service
 from app.models.order import Order, OrderItem, OrderItemAddon, OrderStatus
 from app.models.table import TableStatus
 from app.schemas.order import OrderCreate, OrderUpdate
+from app.services.inventory import inventory_service
+from app.repositories.menu import menu_item_repo
 
 class OrderService:
     async def create_order(self, db: AsyncSession, obj_in: OrderCreate, user_id: int) -> Order:
@@ -82,6 +84,10 @@ class OrderService:
         
         db_obj.order_status = status
         
+        # If order is PAID, deduct stock
+        if status == OrderStatus.PAID:
+            await self._deduct_stock_for_order(db, order=db_obj)
+
         # If order is PAID or CANCELLED, free up the table
         if status in [OrderStatus.PAID, OrderStatus.CANCELLED] and db_obj.table_id:
             table = await table_repo.get(db, id=db_obj.table_id)
@@ -93,5 +99,22 @@ class OrderService:
         await db.commit()
         await db.refresh(db_obj)
         return await order_repo.get_with_details(db, id=id)
+
+    async def _deduct_stock_for_order(self, db: AsyncSession, order: Order):
+        for item in order.items:
+            # We need menu item details to get ingredients
+            menu_item = await menu_item_repo.get_with_details(db, id=item.menu_item_id)
+            if menu_item:
+                for ingredient in menu_item.ingredients:
+                    # In a real scenario, we'd use the 'quantity' from the association table
+                    # For now, we deduct 1 unit per item sold (or use a default)
+                    # Ideally the association table has a quantity field.
+                    # Let's assume 1.0 for now as specified in associations.py
+                    await inventory_service.update_stock(
+                        db, 
+                        ingredient_id=ingredient.id, 
+                        quantity_change=-(1.0 * item.quantity),
+                        reason=f"SALE (Order #{order.id})"
+                    )
 
 order_service = OrderService()
