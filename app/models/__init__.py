@@ -8,6 +8,7 @@ from app.models.menu_item import MenuItem, MenuItemVariant
 from app.models.addon import Addon
 from app.models.table import Table
 from app.models.order import Order, OrderItem, OrderItemAddon
+from app.models.payment import Invoice, Payment
 from app.models.associations import user_role, role_permission, menu_item_addon
 
 __all__ = [
@@ -24,6 +25,8 @@ __all__ = [
     "Order",
     "OrderItem",
     "OrderItemAddon",
+    "Invoice",
+    "Payment",
     "user_role", 
     "role_permission",
     "menu_item_addon"
