@@ -7,6 +7,7 @@ from app.models.category import Category
 from app.models.menu_item import MenuItem, MenuItemVariant
 from app.models.addon import Addon
 from app.models.table import Table
+from app.models.order import Order, OrderItem, OrderItemAddon
 from app.models.associations import user_role, role_permission, menu_item_addon
 
 __all__ = [
@@ -20,6 +21,9 @@ __all__ = [
     "MenuItemVariant", 
     "Addon",
     "Table",
+    "Order",
+    "OrderItem",
+    "OrderItemAddon",
     "user_role", 
     "role_permission",
     "menu_item_addon"
