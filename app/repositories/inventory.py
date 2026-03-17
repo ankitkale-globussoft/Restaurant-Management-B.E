@@ -30,4 +30,4 @@ class StockTransactionRepository(BaseRepository[StockTransaction, None, None]):
 
 ingredient_repo = IngredientRepository(Ingredient)
 stock_repo = StockRepository(Stock)
-stock_trans_repo = StockTransactionRepository(StockTransaction)
+stock_transaction_repo = StockTransactionRepository(StockTransaction)

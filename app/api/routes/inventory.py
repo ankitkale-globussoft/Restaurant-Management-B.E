@@ -5,7 +5,7 @@ from app.api.dependencies.database import AsyncSessionDep
 from app.api.dependencies.auth import get_current_active_user, RequirePermissions
 from app.schemas.inventory import IngredientRead, IngredientCreate, IngredientWithStock, StockTransactionRead
 from app.services.inventory import inventory_service
-from app.repositories.inventory import ingredient_repo, stock_trans_repo
+from app.repositories.inventory import ingredient_repo, stock_transaction_repo
 
 router = APIRouter()
 
@@ -52,4 +52,4 @@ async def get_ingredient_transactions(
     current_user: Any = Depends(get_current_active_user),
 ):
     """Get history of stock changes for an ingredient."""
-    return await stock_trans_repo.get_by_ingredient(db, ingredient_id=ingredient_id)
+    return await stock_transaction_repo.get_by_ingredient(db, ingredient_id=ingredient_id)
